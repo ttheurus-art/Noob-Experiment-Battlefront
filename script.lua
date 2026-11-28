@@ -138,7 +138,7 @@ local function UpdateParagraph()
         local xtreme = charsBought and charsBought:FindFirstChild("X-TREME")
 
         if xtreme and xtreme:IsA("BoolValue") and xtreme.Value == true then
-            if player.Name == "???" or player.Name == "Smart But Late Blaze Goons" then
+            if player.Name == "player_yusup" or player.Name == "Kinds_eye" then
                 table.insert(result, player.Name .. " (🔥OWNER SCRIPT🔥)")
             else
                 table.insert(result, player.Name)
