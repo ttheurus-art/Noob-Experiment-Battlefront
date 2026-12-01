@@ -1,7 +1,3 @@
---// Noob Experiment: Battlefront V4.6 - Zyne UI conversion
---// Safe UI sections converted to Zyne.
---// Combat, weapon/item purchasing, attack automation, fling, and related gameplay
---// automation are intentionally not included in this converted file.
 
 local Zyne = loadstring(game:HttpGet(
     "https://raw.githubusercontent.com/ttheurus-art/Zynz-Library/refs/heads/main/Zyne.luau"
