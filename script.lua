@@ -866,7 +866,7 @@ local MainSection = MainTab:CreateSection("Auto Farm (not complete)")
 
 MainTab:CreateParagraph({
 	Title = "uh idk",
-	Content = "I'm so sorry I forgot to update it hehe\nyou need inside *The Past* then click this to activated it\nif you only get a little time essence that mean your luck sucks (just like me)\nthere are some chance you may met other player(normal or hacker too)\nyou can get ban if someone record you or an admin is on the same server\nRecomended to use delta executor
+	Content = "I'm so sorry I forgot to update it hehe\nyou need inside *The Past* then click this to activated it\nif you only get a little time essence that mean your luck sucks (just like me)\nthere are some chance you may met other player(normal or hacker too)\nyou can get ban if someone record you or an admin is on the same server\nRecomended to use delta executor"
 
 local Button = MainTab:CreateButton({
    Name = "Buy Bloxxer Cannon (3000 money)",
