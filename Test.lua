@@ -5,22 +5,6 @@ local Window = Zyne:CreateWindow({
     MainTabTheme = "Clock"
 })
 
-local p = Instance.new("Part")
-p.Size = Vector3.new(500, 15, 500)
-p.Position = Vector3.new(1575, -469, 555)
-p.Anchored = true
-p.CanCollide = true
-p.Transparency = 0.3
-p.Parent = workspace
-
-local p2 = Instance.new("Part")
-p2.Size = Vector3.new(45, 5, 45)
-p2.Position = Vector3.new(1690, -498, -139)
-p2.Anchored = true
-p2.CanCollide = true
-p2.Transparency = 1
-p2.Parent = workspace
-
 local Tab1 = Window:CreateTab({
     Name = "Stats"
 })
@@ -175,8 +159,25 @@ local Tab3 = Window:CreateTab({
     Name = "Tab 3"
 })
 
+
+local p = Instance.new("Part")
+p.Size = Vector3.new(500, 15, 500)
+p.Position = Vector3.new(1575, -469, 555)
+p.Anchored = true
+p.CanCollide = true
+p.Transparency = 0.3
+p.Parent = workspace
+
+local p2 = Instance.new("Part")
+p2.Size = Vector3.new(45, 5, 45)
+p2.Position = Vector3.new(1690, -498, -139)
+p2.Anchored = true
+p2.CanCollide = true
+p2.Transparency = 1
+p2.Parent = workspace
+
 Zyne:Notify({
-    Name = "Zyne Test",
+    Name = "Zyne Library Test",
     Paragraph = "Notification test successful.",
     Duration = 3
 })
