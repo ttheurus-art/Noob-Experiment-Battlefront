@@ -9,7 +9,7 @@
 local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
 
 local Window = Rayfield:CreateWindow({
-   Name = "Noob Experiment: Battlefront V4.6🔥",
+   Name = "Noob Experiment: Battlefront V4.8🔥",
    Icon = 0, -- Icon in Topbar. Can use Lucide Icons (string) or Roblox Image (number). 0 to use no icon (default).
    LoadingTitle = "The Best Noob Experiment: Battlefront",
    LoadingSubtitle = "By: Theurus_The_Creator",
@@ -864,17 +864,14 @@ MainTab:CreateToggle({
 
 local MainSection = MainTab:CreateSection("Auto Farm (not complete)")
 
-MainTab:CreateToggle({
-    Name = "Auto Execute (for auto essence later)",
-    CurrentValue = false,
-    Flag = "AutoExecuteTeleport",
-    Callback = function(Value)
-        if Value and queue_on_teleport then
-            queue_on_teleport([[
-                loadstring(game:HttpGet("https://raw.githubusercontent.com/ttheurus-art/Noob-Experiment-Battlefront/refs/heads/main/script.lua"))()
-            ]])
-        end
-    end,
+MainTab:CreateParagraph({
+	Title = "uh idk",
+	Content = "I'm so sorry I forgot to update it hehe\nyou need inside *The Past* then click this to activated it\nif you only get a little time essence that mean your luck sucks (just like me)\nthere are some chance you may met other player(normal or hacker too)\nyou can get ban if someone record you or an admin is on the same server\nRecomended to use delta executor
+
+local Button = MainTab:CreateButton({
+   Name = "Buy Bloxxer Cannon (3000 money)",
+   Callback = function()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/ttheurus-art/Noob-Experiment-Battlefront/refs/heads/main/AutoEssence.lua"))()
 })
 
 local MainTab = Window:CreateTab("Fun", nil)
