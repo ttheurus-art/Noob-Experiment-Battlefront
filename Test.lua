@@ -30,7 +30,9 @@ Zyne:Notify({
 })
 
 
-local MainTab = Window:CreateTab("Stats", nil)
+local MainTab = Window:CreateTab({
+    Name = "Stats"
+})
 
 local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
