@@ -2,160 +2,161 @@
 local Zyne = loadstring(game:HttpGet("https://raw.githubusercontent.com/ttheurus-art/Zynz-Library/refs/heads/main/Zyne.luau"))()
 
 local Window = Zyne:CreateWindow({
-    Name = "Zyne Library Test",
+    Name = "Zyne Library Tet",
     MainTabTheme = "Clock"
 })
 
-local Tab1 = Window:CreateTab({
-    Name = "Stats"
-})
+local MainTab = Window:CreateTab("Stats", nil)
 
 local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
 
 -- CURRENCY
-local MoneyDisplay = Tab1:CreateParagraph({
+local MoneyDisplay = MainTab:CreateParagraph({
     Title = "Currency💵",
     Content = "Keys: Loading...\nTime Essence: Loading...\nMoney: Loading..."
 })
 
-local function FindRecursive(parent, name)
-    return parent and parent:FindFirstChild(name, true)
-end
-
 task.spawn(function()
-    while task.wait(0.2) do
-        local success, err = pcall(function()
-            local PlayerGui = LocalPlayer:FindFirstChildOfClass("PlayerGui")
+    while true do
+        pcall(function()
+            local player = Players.LocalPlayer
 
-            local MoneyAmount = FindRecursive(PlayerGui, "MoneyAmount")
-            local Leaderstats = LocalPlayer:FindFirstChild("leaderstats")
+            local moneyAmount = player.PlayerGui
+                :WaitForChild("Intermission")
+                :WaitForChild("IntermissionFrame")
+                :WaitForChild("MoneyAmount")
 
-            local Keys = FindRecursive(Leaderstats, "Keys")
-            local TimeEssences = FindRecursive(Leaderstats, "Time Essences")
+            local leaderstats = player:WaitForChild("leaderstats")
+            local timeEssences = leaderstats:WaitForChild("Time Essences")
+            local keys = leaderstats:WaitForChild("Keys")
 
             MoneyDisplay:Set({
                 Title = "Currency💵",
-                Content =
-                    "Keys: " .. tostring(Keys and Keys.Value or "Unknown")
-                    .. "\nTime Essence: " .. tostring(TimeEssences and TimeEssences.Value or "Unknown")
-                    .. "\nMoney: " .. tostring(MoneyAmount and MoneyAmount.Text or "Unknown")
+                Content = "Keys: " .. tostring(keys.Value)
+                    .. "\nTime Essence: " .. tostring(timeEssences.Value)
+                    .. "\nMoney: " .. moneyAmount.Text
             })
         end)
 
-        if not success then
-            warn("Currency Error:", err)
-        end
+        task.wait(0.2)
     end
 end)
 
 -- GAME STATUS
-local GameStatusParagraph = Tab1:CreateParagraph({
+local Status = LocalPlayer.PlayerGui
+    :WaitForChild("GameStatus")
+    :WaitForChild("Status")
+
+local GameStatusParagraph = MainTab:CreateParagraph({
     Title = "Game Status",
     Content = "Checking..."
 })
 
 task.spawn(function()
-    while task.wait(0.2) do
+    while true do
         pcall(function()
-            local PlayerGui = LocalPlayer:FindFirstChildOfClass("PlayerGui")
-            local Status = FindRecursive(PlayerGui, "Status")
+            local WaveCount = Status:FindFirstChild("WaveCount")
+            local Difficulty = Status:FindFirstChild("Difficulty")
 
-            local WaveCount = Status and Status:FindFirstChild("WaveCount", true)
-            local Difficulty = Status and Status:FindFirstChild("Difficulty", true)
+            local WaveText = WaveCount and WaveCount.Text or "Wave: Unknown"
+            local DifficultyText = Difficulty and Difficulty.Text or "Mode: Unknown"
 
             GameStatusParagraph:Set({
                 Title = "Game Status",
-                Content =
-                    (WaveCount and WaveCount.Text or "Wave: Unknown")
-                    .. "\n"
-                    .. (Difficulty and Difficulty.Text or "Mode: Unknown")
+                Content = WaveText .. "\n" .. DifficultyText
             })
         end)
+
+        task.wait(0.2)
     end
 end)
 
 -- SCRIPT USERS
-local Paragraph = Tab1:CreateParagraph({
+local Paragraph = MainTab:CreateParagraph({
     Title = "Player That Use This Script (In this server):\n================",
     Content = "Checking..."
 })
 
 local function UpdateParagraph()
-    local Result = {}
+    local result = {}
 
-    for _, Player in ipairs(Players:GetPlayers()) do
-        local CharsBought = Player:FindFirstChild("charsBought")
-        local Xtreme = CharsBought and CharsBought:FindFirstChild("X-TREME")
+    for _, player in ipairs(Players:GetPlayers()) do
+        local charsBought = player:FindFirstChild("charsBought")
+        local xtreme = charsBought and charsBought:FindFirstChild("X-TREME")
 
-        if Xtreme and Xtreme:IsA("BoolValue") and Xtreme.Value then
-            if Player.Name == "player_yusup" or Player.Name == "Kinds_eye" then
-                table.insert(Result, Player.Name .. " (🔥OWNER SCRIPT🔥)")
+        if xtreme and xtreme:IsA("BoolValue") and xtreme.Value == true then
+            if player.Name == "player_yusup" or player.Name == "Kinds_eye" then
+                table.insert(result, player.Name .. " (🔥OWNER SCRIPT🔥)")
             else
-                table.insert(Result, Player.Name)
+                table.insert(result, player.Name)
             end
         end
     end
 
     Paragraph:Set({
         Title = "Player That Use This Script (In this server):\n================",
-        Content = #Result > 0 and table.concat(Result, "\n")
+        Content = #result > 0
+            and table.concat(result, "\n")
             or "No Player Use This Script (in this server)"
     })
 end
 
 task.spawn(function()
-    while task.wait(0.5) do
+    while true do
         pcall(UpdateParagraph)
+        task.wait(0.5)
     end
 end)
 
 -- BATTLEFIELD ARMY
-local MorphParagraph = Tab1:CreateParagraph({
+local MorphParagraph = MainTab:CreateParagraph({
     Title = "Army (Team) That Exist In Battlefield:\n================",
     Content = "Checking..."
 })
 
 task.spawn(function()
-    while task.wait(0.5) do
+    while true do
         pcall(function()
             local PlayersFolder = workspace:FindFirstChild("Players")
-            local Result = {}
-            local Seen = {}
 
-            if PlayersFolder then
-                for _, Object in ipairs(PlayersFolder:GetDescendants()) do
-                    if Object:IsA("Model") and not Seen[Object] then
-                        Seen[Object] = true
-                        table.insert(Result, Object.Name)
-                    end
-                end
+            if not PlayersFolder then
+                MorphParagraph:Set({
+                    Title = "Army (Team) That Exist In Battlefield:\n================",
+                    Content = "No Army Detected..."
+                })
+            else
+                local Morphs = PlayersFolder:GetChildren()
 
-                for _, Object in ipairs(PlayersFolder:GetChildren()) do
-                    if Object:IsA("Model") and not Seen[Object] then
-                        Seen[Object] = true
-                        table.insert(Result, Object.Name)
+                if #Morphs == 0 then
+                    MorphParagraph:Set({
+                        Title = "Army (Team) That Exist In Battlefield:\n================",
+                        Content = "No Army Detected..."
+                    })
+                else
+                    local Result = {}
+
+                    for _, Morph in ipairs(Morphs) do
+                        table.insert(Result, Morph.Name)
                     end
+
+                    MorphParagraph:Set({
+                        Title = "Army (Team) That Exist In Battlefield:\n================",
+                        Content = table.concat(Result, "\n")
+                    })
                 end
             end
-
-            MorphParagraph:Set({
-                Title = "Army (Team) That Exist In Battlefield:\n================",
-                Content = #Result > 0 and table.concat(Result, "\n")
-                    or "No Army Detected..."
-            })
         end)
+
+        task.wait(0.5)
     end
 end)
 
--- OTHER TABS
-local Tab2 = Window:CreateTab({
-    Name = "Tab 2"
-})
+-- TAB 2
+local Tab2 = Window:CreateTab("Tab 2", nil)
 
-local Tab3 = Window:CreateTab({
-    Name = "Tab 3"
-})
+-- TAB 3
+local Tab3 = Window:CreateTab("Tab 3", nil)
 
 -- PARTS
 local p = Instance.new("Part")
