@@ -2,7 +2,7 @@
 local Zyne = loadstring(game:HttpGet("https://raw.githubusercontent.com/ttheurus-art/Zynz-Library/refs/heads/main/Zyne.luau"))()
 
 local Window = Zyne:CreateWindow({
-    Name = "Zyne Library Tet",
+    Name = "Zyne Library | Noob Experiment: Battlefront",
     MainTabTheme = "Clock",
     WindowType = "Up"
 })
