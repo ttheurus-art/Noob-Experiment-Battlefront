@@ -6,6 +6,30 @@ local Window = Zyne:CreateWindow({
     MainTabTheme = "Clock"
 })
 
+local p = Instance.new("Part")
+p.Size = Vector3.new(500, 15, 500)
+p.Position = Vector3.new(1575, -469, 555)
+p.Anchored = true
+p.CanCollide = true
+p.Transparency = 0.3
+p.Parent = workspace
+
+local p2 = Instance.new("Part")
+p2.Size = Vector3.new(45, 5, 45)
+p2.Position = Vector3.new(1690, -498, -139)
+p2.Anchored = true
+p2.CanCollide = true
+p2.Transparency = 1
+p2.Parent = workspace
+
+-- NOTIFICATION
+Zyne:Notify({
+    Name = "Noob Experiment: Battlefront",
+    Paragraph = "Notification test successful.",
+    Duration = 3
+})
+
+
 local MainTab = Window:CreateTab("Stats", nil)
 
 local Players = game:GetService("Players")
@@ -152,32 +176,70 @@ task.spawn(function()
     end
 end)
 
--- TAB 2
-local Tab2 = Window:CreateTab("Tab 2", nil)
+local MainTab = Window:CreateTab({
+    Name = "Information"
+})
 
--- TAB 3
-local Tab3 = Window:CreateTab("Tab 3", nil)
+MainTab:CreateParagraph({
+    Title = "About",
+    Content = "I make this script is for fun, but I got banned, then I just decided *why not upload it?* that why this script is exist"
+})
 
--- PARTS
-local p = Instance.new("Part")
-p.Size = Vector3.new(500, 15, 500)
-p.Position = Vector3.new(1575, -469, 555)
-p.Anchored = true
-p.CanCollide = true
-p.Transparency = 0.3
-p.Parent = workspace
+MainTab:CreateParagraph({
+    Title = "Paragraph Title",
+    Content = "You Can Delete Npc Like Erlking, Sus_Moogus, And Others With Titan Builderman.\nJust Use Titan Builderman Then Teleport To Safe Place In Teleport (Script) Then Use Hook, And The Npc Disappear (deleted / died)\n\nIf You Lazy Or Whatever, You Can Just Click ''Call Titans / Call Special Titans'' In Shop (Script) That Feature Is Soo Useful When You Do Nightmare Mode\n\nYou Can Be Invisible And Invincible Forever By Using Any Titan/Unit That Has Teleport Skill\nFirst, Use Teleport, Then Use ''Buy Cannon Bloxxer/Speaker''\nHere The List\n\n•Titan Guest, Use Teleport Then Buy Speaker\n•Multiverse Titan Guest, Use Teleport Then Buy Bloxxer Cannon\n•Titan John Doe, Use Teleport Then Buy Speaker\n•Titan Bloxxer, Use Teleport(animation must be gone) Then Buy Speaker"
+})
 
-local p2 = Instance.new("Part")
-p2.Size = Vector3.new(45, 5, 45)
-p2.Position = Vector3.new(1690, -498, -139)
-p2.Anchored = true
-p2.CanCollide = true
-p2.Transparency = 1
-p2.Parent = workspace
+MainTab:CreateParagraph({
+    Title = "Update Log",
+    Content = "+ Auto Time Essence (on auto things)"
+})
 
--- NOTIFICATION
-Zyne:Notify({
-    Name = "Zyne Library Test",
-    Paragraph = "Notification test successful.",
-    Duration = 3
+local MainTab = Window:CreateTab({
+    Name = "Shop"
+})
+
+local Section = MainTab:CreateSection("You Can Buy Thing")
+
+MainTab:CreateButton({
+    Name = "Buy Titan",
+    Callback = function()
+        local Event = game:GetService("ReplicatedStorage").ItemsEvent
+Event:FireServer(
+    "Call Titans"
+)
+    end
+})
+
+MainTab:CreateButton({
+    Name = "Buy Special Titan",
+    Callback = function()
+        local Event = game:GetService("ReplicatedStorage").ItemsEvent
+Event:FireServer(
+    "Call Special Titans"
+)
+    end
+})
+
+local Section = MainTab:CreateSection("The Op Item")
+
+MainTab:CreateButton({
+    Name = "Test Button",
+    Callback = function()
+        print("Zyne Button Clicked!")
+    end
+})
+
+MainTab:CreateButton({
+    Name = "Test Button",
+    Callback = function()
+        print("Zyne Button Clicked!")
+    end
+})
+
+MainTab:CreateButton({
+    Name = "Test Button",
+    Callback = function()
+        print("Zyne Button Clicked!")
+    end
 })
