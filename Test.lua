@@ -3,7 +3,8 @@ local Zyne = loadstring(game:HttpGet("https://raw.githubusercontent.com/ttheurus
 
 local Window = Zyne:CreateWindow({
     Name = "Zyne Library Tet",
-    MainTabTheme = "Clock"
+    MainTabTheme = "Clock",
+    WindowType = "Up"
 })
 
 local p = Instance.new("Part")
