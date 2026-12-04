@@ -181,7 +181,8 @@ task.spawn(function()
 end)
 
 local MainTab = Window:CreateTab({
-    Name = "Information"
+    Name = "Information",
+    Icon = "Information"
 })
 
 MainTab:CreateParagraph({
