@@ -3,7 +3,7 @@ local Zyne = loadstring(game:HttpGet("https://raw.githubusercontent.com/ttheurus
 
 local Window = Zyne:CreateWindow({
     Name = "Zyne Library | Noob Experiment: Battlefront",
-    MainTabTheme = "Clock",
+    MainTabTheme = "Default",
     WindowType = "Left"
 })
 
@@ -32,8 +32,7 @@ Zyne:Notify({
 
 
 local MainTab = Window:CreateTab({
-    Name = "Stats",
-    Icon = "Stats"
+    Name = "Stats"
 })
 
 local Players = game:GetService("Players")
@@ -181,8 +180,7 @@ task.spawn(function()
 end)
 
 local MainTab = Window:CreateTab({
-    Name = "Information",
-    Icon = "Information"
+    Name = "Information"
 })
 
 MainTab:CreateParagraph({
@@ -201,8 +199,7 @@ MainTab:CreateParagraph({
 })
 
 local MainTab = Window:CreateTab({
-    Name = "Shop",
-    Icon = "Shop"
+    Name = "Shop"
 })
 
 local Section = MainTab:CreateSection("You Can Buy Thing")
