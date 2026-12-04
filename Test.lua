@@ -33,7 +33,7 @@ Zyne:Notify({
 
 local MainTab = Window:CreateTab({
     Name = "Stats",
-    Icon = "Stats
+    Icon = "Stats"
 })
 
 local Players = game:GetService("Players")
