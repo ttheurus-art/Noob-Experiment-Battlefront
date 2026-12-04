@@ -862,7 +862,7 @@ MainTab:CreateToggle({
     end,
 })
 
-local MainSection = MainTab:CreateSection("Auto Farm (not complete)")
+local MainSection = MainTab:CreateSection("Auto Farm (fully complete)")
 
 MainTab:CreateParagraph({
 	Title = "uh idk",
