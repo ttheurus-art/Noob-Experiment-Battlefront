@@ -873,7 +873,8 @@ local Button = MainTab:CreateButton({
    Name = "Buy Bloxxer Cannon (3000 money)",
    Callback = function()
 loadstring(game:HttpGet("https://raw.githubusercontent.com/ttheurus-art/Noob-Experiment-Battlefront/refs/heads/main/AutoEssence.lua"))()
-})
+end
+	})
 
 local MainTab = Window:CreateTab("Fun", nil)
 local MainSection = MainTab:CreateSection("I dont know what I make")
